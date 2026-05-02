@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Dieta 3 Semanas</title>
+
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f7f4;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+.page-header {
+  background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 100%);
+  color: #fff;
+  padding: 2.5rem 1.5rem 2rem;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.page-header p {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.badge-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+
+.badge {
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.stat {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F6E56;
+}
+
+.week-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.wtab {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+}
+
+.wtab.active {
+  background: #1D9E75;
+  border-color: #1D9E75;
+  color: #fff;
+}
+
+.day-tabs {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 1.25rem;
+}
+
+.dtab {
+  padding: 8px 4px;
+  border-radius: 8px;
+  border: 1.5px solid #e0e0e0;
+  background: #fff;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  color: #666;
+  text-align: center;
+}
+
+.dtab.active {
+  background: #E1F5EE;
+  border-color: #1D9E75;
+  color: #0F6E56;
+}
+
+.meals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.meal-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.meal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.meal-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.icon-sun { background: #FAEEDA; }
+.icon-bowl { background: #EAF3DE; }
+.icon-snack { background: #FAECE7; }
+.icon-moon { background: #E6F1FB; }
+
+.meal-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.meal-kcal {
+  font-size: 12px;
+  color: #888;
+}
+
+.food-list {
+  list-style: none;
+}
+
+.food-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.food-item:last-child {
+  border-bottom: none;
+}
+
+.food-name {
+  font-size: 12.5px;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.food-qty {
+  font-size: 11.5px;
+  color: #0F6E56;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.day-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.day-footer-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0F6E56;
+}
+
+.tip-box {
+  background: #E1F5EE;
+  border-left: 4px solid #1D9E75;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 12px;
+}
+
+.tip-text {
+  font-size: 13px;
+  color: #085041;
+  line-height: 1.6;
+}
+
+.footer-note {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 12px;
+  color: #aaa;
+}
+
+@media (max-width: 640px) {
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .meals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header h1 {
+    font-size: 20px;
+  }
+
+  .container {
+    padding: 1rem 0.8rem 2rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-header">
+  <h1>🥗 Plan de Alimentación · 3 Semanas</h1>
+  <p>Dieta personalizada para pérdida de peso saludable</p>
+
+  <div class="badge-row">
+    <span class="badge">Mujer · 35 años</span>
+    <span class="badge">70 kg</span>
+    <span class="badge">~1.400 kcal/día</span>
+  </div>
+</div>
+
+<div class="container">
+  <div class="stats-row">
+    <div class="stat"><div class="stat-label">Proteínas</div><div class="stat-val">~90g</div></div>
+    <div class="stat"><div class="stat-label">Carbohidratos</div><div class="stat-val">~150g</div></div>
+    <div class="stat"><div class="stat-label">Grasas</div><div class="stat-val">~45g</div></div>
+    <div class="stat"><div class="stat-label">Calorías/día</div><div class="stat-val">~1.400</div></div>
+  </div>
+
+  <div class="week-tabs" id="weekTabs"></div>
+  <div class="day-tabs" id="dayTabs"></div>
+  <div class="meals-grid" id="mealsGrid"></div>
+  <div class="day-footer" id="dayFooter"></div>
+  <div class="tip-box" id="tipBox"></div>
+
+  <p class="footer-note">
+    Consultá siempre con un profesional de la salud antes de iniciar cualquier plan alimentario.
+  </p>
+</div>
+
+<script src="plan.js"></script>
+
+</body>
+</html>
